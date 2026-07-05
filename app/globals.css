@@ -1,26 +1,266 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+@theme {
+  /* Colors */
+  --color-ivory: #faf6f0;
+  --color-cream: #f2ebe0;
+  --color-rose: #d4a0a0;
+  --color-gold: #c9a96e;
+  --color-gold-dark: #a07840; /* camelCase changes to kebab-case for CSS standards */
+  --color-charcoal: #2c2c2c;
+  --color-sage: #8a9e8a;
+
+  /* Font Families */
+  --font-display: var(--font-the-year-of-the-camel), serif;
+  --font-body: var(--font-the-year-of-the-camel), sans-serif;
+
+  /* Font Sizes */
+  --font-size-eyebrow: 0.68rem;
+  --font-size-2xs: 0.65rem;
+
+  /* Letter Spacing (Tracking) */
+  --tracking-widest-2: 0.2em;
+  --tracking-widest-3: 0.3em;
+
+  /* Line Height (Leading) */
+  --leading-relaxed-2: 2;
+  --leading-snug-15: 1.5;
+
+  /* Max Width */
+  --max-width-section: 340px;
+
+  /* Height */
+  --height-map: 170px;
+  --height-scroll-line: 38px;
+
+  /* Width */
+  --width-divider: 48px;
+  --width-scroll-line: 1px;
+
+  /* Border Radius */
+  --radius-map: 10px;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+/* ── Base reset ── */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  margin: 0;
+}
+
+/* ── Ornament divider ── */
+.ornament-line {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  color: #c9a96e;
+}
+.ornament-line::before,
+.ornament-line::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(to left, transparent, #c9a96e 50%, transparent);
+}
+
+/* ── Section reveal — base state ── */
+.reveal,
+.reveal-up,
+.reveal-fade,
+.reveal-left,
+.reveal-right,
+.reveal-scale {
+  opacity: 0;
+  transition:
+    opacity 0.7s cubic-bezier(0.4, 0, 0.2, 1),
+    transform 0.7s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* ── Per-variant starting transform ── */
+.reveal,
+.reveal-up {
+  transform: translateY(30px);
+}
+.reveal-fade {
+  transform: translateY(10px);
+}
+.reveal-left {
+  transform: translateX(-30px);
+}
+.reveal-right {
+  transform: translateX(30px);
+}
+.reveal-scale {
+  transform: scale(0.92) translateY(16px);
+}
+
+/* ── Revealed state (same for all) ── */
+.reveal.shown,
+.reveal-up.shown,
+.reveal-fade.shown,
+.reveal-left.shown,
+.reveal-right.shown,
+.reveal-scale.shown {
+  opacity: 1;
+  transform: none;
+}
+
+/* ── Stagger delays ── */
+.delay-100 {
+  transition-delay: 0.1s;
+}
+.delay-200 {
+  transition-delay: 0.2s;
+}
+.delay-300 {
+  transition-delay: 0.3s;
+}
+.delay-400 {
+  transition-delay: 0.4s;
+}
+.delay-500 {
+  transition-delay: 0.5s;
+}
+.delay-600 {
+  transition-delay: 0.6s;
+}
+.delay-700 {
+  transition-delay: 0.7s;
+}
+
+/* ── Scroll cue bob animation ── */
+@keyframes bob {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(6px);
+  }
+}
+.scroll-cue-line {
+  animation: bob 2s ease-in-out infinite;
+}
+
+/* ── Countdown boxes ── */
+.c-box {
+  background: #faf6f0;
+  border: 1px solid #e8ddd0;
+  border-radius: 8px;
+  min-width: 64px;
+  padding: 0.7rem 0.5rem 0.5rem;
+  text-align: center;
+}
+.c-num {
+  font-family: var(--font-naskh), serif;
+  font-size: 1.9rem;
+  font-weight: 700;
+  color: #c9a96e;
+  line-height: 1;
+  display: block;
+}
+.c-lbl {
+  font-size: 0.62rem;
+  color: #8a9e8a;
+  margin-top: 4px;
+  display: block;
+  font-weight: 500;
+}
+
+/* ── Timeline ── */
+.tl-dot {
+  width: 10px;
+  height: 10px;
+  background: #c9a96e;
+  border-radius: 50%;
+  flex-shrink: 0;
+  margin-top: 5px;
+}
+.tl-line {
+  width: 1px;
+  flex: 1;
+  background: linear-gradient(to bottom, #c9a96e, #e8ddd0);
+  margin: 3px 0;
+}
+
+/* ── RSVP button ── */
+.rsvp-btn {
+  display: inline-block;
+  padding: 0.9rem 2.4rem;
+  background: #faf6f0;
+  color: #2c2c2c;
+  font-family: var(--font-naskh), serif;
+  font-size: 1rem;
+  font-weight: 600;
+  border-radius: 2px;
+  letter-spacing: 0.04em;
+  text-decoration: none;
+  transition:
+    background 0.25s ease,
+    color 0.25s ease,
+    transform 0.2s ease;
+}
+.rsvp-btn:hover {
+  background: #c9a96e;
+  color: #faf6f0;
+  transform: translateY(-2px);
+}
+
+/* ── Arabesque background motif ── */
+.arabesque-bg {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.04;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60'%3E%3Cpath d='M30 5L55 30L30 55L5 30Z' fill='none' stroke='%23C9A96E' stroke-width='1'/%3E%3Ccircle cx='30' cy='30' r='8' fill='none' stroke='%23C9A96E' stroke-width='0.5'/%3E%3C/svg%3E");
+  background-size: 60px 60px;
+}
+
+/* ── Story section background motif (circles variant) ── */
+.arabesque-bg-circles {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.035;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60'%3E%3Ccircle cx='30' cy='30' r='20' fill='none' stroke='%23C9A96E' stroke-width='1'/%3E%3Ccircle cx='30' cy='30' r='8' fill='none' stroke='%23C9A96E' stroke-width='0.5'/%3E%3Cpath d='M30 10L50 30L30 50L10 30Z' fill='none' stroke='%23C9A96E' stroke-width='0.5'/%3E%3C/svg%3E");
+  background-size: 60px 60px;
+}
+
+/* ── Gold hairline gradient divider ── */
+.gold-hairline {
+  width: 48px;
+  height: 1px;
+  background: linear-gradient(to left, transparent, #c9a96e, transparent);
+}
+
+/* ── Scroll cue gradient line ── */
+.scroll-cue-gradient {
+  width: 1px;
+  height: 38px;
+  background: linear-gradient(to bottom, #c9a96e, transparent);
+}
+
+/* ── Map placeholder background ── */
+.map-placeholder {
+  background: linear-gradient(135deg, #e8ddd0, #d4c8b8);
+}
+.map-grid {
+  background-image:
+    linear-gradient(rgba(201, 169, 110, 0.12) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(201, 169, 110, 0.12) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+/* ── Reduced motion ── */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
 }
