@@ -48,7 +48,7 @@ export default function Envelope({ children }: EnvelopeProps) {
 
           setTimeout(() => spawnConfetti(), 400);
         }, 1000);
-      }, 5500);
+      }, 3500);
       return () => {
         clearTimeout(revealingEnvelopeContentAnimation);
       };
@@ -61,14 +61,14 @@ export default function Envelope({ children }: EnvelopeProps) {
   return (
     <div
       ref={wrapperRef}
-      className="relative overflow-y-hidden overflow-x-hidden h-dvh w-dvw"
+      className="relative overflow-y-hidden overflow-x-hidden h-lvh w-lvw"
     >
       <div
-        className={`isolate absolute z-20 duration-700 transition-transform group${isOpen ? " opening" : ""}`}
+        className={`isolate absolute z-20 duration-1000 transition-transform group${isOpen ? " opening" : ""}`}
         ref={envelopeFrontRef}
         onClick={() => setIsOpen(true)}
       >
-        <div className="flex items-center transform-3d justify-center w-dvw h-dvh overflow-hidden relative">
+        <div className="flex items-center transform-3d justify-center w-lvw h-lvh overflow-hidden relative">
           <div
             style={{
               width: `${boxSize}px`,
@@ -97,7 +97,7 @@ export default function Envelope({ children }: EnvelopeProps) {
           {/* FOLDING PART shadow-xl/30 */}
           <div
             className={
-              "absolute transition-transform ease-in-out rotate-x-0 group-[.opening]:rotate-x-90 duration-5000 bottom-1/2"
+              "absolute transition-transform ease-in-out rotate-x-0 group-[.opening]:rotate-x-90 duration-3000 bottom-1/2"
             }
           >
             <div
@@ -128,7 +128,7 @@ export default function Envelope({ children }: EnvelopeProps) {
       </main>
       <div
         ref={envelopeBackRef}
-        className={`absolute top-0 transition-transform duration-500 group-[:not(.overflow-y-hidden)]/envelope:top-full bg-[#242919] bg-blend-multiply bg-[url('/wedding-invitation-build/smooth-stucco-wall.webp')] bg-size-[auto_800px] bg-repeat w-dvw h-dvh overflow-hidden z-0`}
+        className={`absolute top-0 transition-transform duration-1000 group-[:not(.overflow-y-hidden)]/envelope:top-full bg-[#242919] bg-blend-multiply bg-[url('/wedding-invitation-build/smooth-stucco-wall.webp')] bg-size-[auto_800px] bg-repeat w-lvw h-lvh overflow-hidden z-0`}
       />
     </div>
   );
