@@ -11,6 +11,5 @@ git subtree split --prefix out -b build-temp
 git push origin build-temp:build --force
 git branch -D build-temp
 git reset HEAD~1  # undo the temporary commit on current branch
-git checkout -- out/  # restore out/ state
 
 echo "✅ Done! Deployed to 'build' branch."
