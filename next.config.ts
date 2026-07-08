@@ -2,7 +2,7 @@ import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
   output: "export",
-  basePath: "/wedding-invitation-build",
+  basePath: "/wedding-invitation",
   images: {
     unoptimized: true,
   },
