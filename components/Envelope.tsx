@@ -81,14 +81,14 @@ export default function Envelope({ children }: EnvelopeProps) {
               width: `${boxSize}px`,
               height: `${boxSize}px`,
             }}
-            className={`absolute left-5/6 bg-[#444d2c] bg-blend-multiply bg-[url('/wedding-invitation-build/smooth-stucco-wall.webp')] bg-size-[auto_800px] bg-repeat rounded-4xl rotate-45 shadow-[0px_0px_15px_5px_rgba(0,0,0,0.25)] border-white/5`}
+            className={`absolute left-5/6 bg-[#444d2c] bg-blend-multiply bg-[url('/wedding-invitation/smooth-stucco-wall.webp')] bg-size-[auto_800px] bg-repeat rounded-4xl rotate-45 shadow-[0px_0px_15px_5px_rgba(0,0,0,0.25)] border-white/5`}
           ></div>
           <div
             style={{
               width: `${boxSize}px`,
               height: `${boxSize}px`,
             }}
-            className={`absolute right-5/6 bg-[#444d2c] bg-blend-multiply bg-[url('/wedding-invitation-build/smooth-stucco-wall.webp')] bg-size-[auto_800px] bg-repeat rounded-4xl rotate-45 shadow-[0px_0px_15px_5px_rgba(0,0,0,0.25)] border-white/5`}
+            className={`absolute right-5/6 bg-[#444d2c] bg-blend-multiply bg-[url('/wedding-invitation/smooth-stucco-wall.webp')] bg-size-[auto_800px] bg-repeat rounded-4xl rotate-45 shadow-[0px_0px_15px_5px_rgba(0,0,0,0.25)] border-white/5`}
           ></div>
 
           <div
@@ -96,7 +96,7 @@ export default function Envelope({ children }: EnvelopeProps) {
               width: `${boxSize}px`,
               height: `${boxSize}px`,
             }}
-            className={`absolute top-[55%] sm:top-[50%] md:top-[55%] lg:top-[60%] bg-[#444d2c] bg-blend-multiply bg-[url('/wedding-invitation-build/smooth-stucco-wall.webp')] bg-size-[auto_800px] bg-repeat rounded-4xl rotate-45 shadow-[0px_0px_15px_5px_rgba(0,0,0,0.25)] border-white/5`}
+            className={`absolute top-[55%] sm:top-[50%] md:top-[55%] lg:top-[60%] bg-[#444d2c] bg-blend-multiply bg-[url('/wedding-invitation/smooth-stucco-wall.webp')] bg-size-[auto_800px] bg-repeat rounded-4xl rotate-45 shadow-[0px_0px_15px_5px_rgba(0,0,0,0.25)] border-white/5`}
           >
             <div className="absolute h-full w-full rounded-4xl bg-linear-to-t from-white/5 to-white/0"></div>
           </div>
@@ -112,7 +112,7 @@ export default function Envelope({ children }: EnvelopeProps) {
                 width: `${boxSize}px`,
                 height: `${boxSize}px`,
               }}
-              className={`bg-[#444d2c] bg-blend-multiply bg-[url('/wedding-invitation-build/smooth-stucco-wall.webp')] bg-size-[auto_800px] bg-repeat rounded-4xl rotate-45 shadow-[0px_0px_15px_5px_rgba(0,0,0,0.25)] border-2 border-white/5 flex items-end justify-end relative`}
+              className={`bg-[#444d2c] bg-blend-multiply bg-[url('/wedding-invitation/smooth-stucco-wall.webp')] bg-size-[auto_800px] bg-repeat rounded-4xl rotate-45 shadow-[0px_0px_15px_5px_rgba(0,0,0,0.25)] border-2 border-white/5 flex items-end justify-end relative`}
             >
               <div className="absolute h-full w-full rounded-4xl bg-linear-to-r from-white/15 to-white/0"></div>
               <div className={`-rotate-45 relative text-center mb-8 mr-8`}>
@@ -135,7 +135,7 @@ export default function Envelope({ children }: EnvelopeProps) {
       </main>
       <div
         ref={envelopeBackRef}
-        className={`absolute top-0 transition-transform duration-1000 group-[:not(.overflow-y-hidden)]/envelope:top-full bg-[#242919] bg-blend-multiply bg-[url('/wedding-invitation-build/smooth-stucco-wall.webp')] bg-size-[auto_800px] bg-repeat ${deviceType === "desktop" ? "h-dvh w-dvw" : "h-screen w-screen"} overflow-hidden z-0`}
+        className={`absolute top-0 transition-transform duration-1000 group-[:not(.overflow-y-hidden)]/envelope:top-full bg-[#242919] bg-blend-multiply bg-[url('/wedding-invitation/smooth-stucco-wall.webp')] bg-size-[auto_800px] bg-repeat ${deviceType === "desktop" ? "h-dvh w-dvw" : "h-screen w-screen"} overflow-hidden z-0`}
       />
     </div>
   );
