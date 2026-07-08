@@ -7,9 +7,6 @@ type EnvelopeProps = {
   children: React.ReactNode;
 };
 
-const backgroundImagesBasePath =
-  process.env.NODE_ENV === "production" ? "/wedding-invitation-build" : "";
-
 export default function Envelope({ children }: EnvelopeProps) {
   const [boxSize, setBoxSize] = useState<number | null>(null);
   const [isOpen, setIsOpen] = useState(false);
@@ -17,19 +14,27 @@ export default function Envelope({ children }: EnvelopeProps) {
   const wrapperRef = useRef<HTMLDivElement>(null);
   const envelopeFrontRef = useRef<HTMLDivElement>(null);
   const envelopeBackRef = useRef<HTMLDivElement>(null);
+  const [deviceType, setDeviceType] = useState<"mobile" | "desktop" | "">("");
 
   useEffect(() => {
-    // 1. Function to calculate and set the maximum dimension
     const handleResize = () => {
       const maxDimension = Math.max(window.innerWidth, window.innerHeight);
       setBoxSize(maxDimension);
     };
-
-    // 2. Run once on mount to get initial size
     handleResize();
-
-    // 3. Listen for window resizing to keep it responsive
     window.addEventListener("resize", handleResize);
+
+    const handleDetectingDeviceType = () => {
+      const userAgent =
+        navigator.userAgent ||
+        navigator.vendor ||
+        (window as Window & { opera?: string }).opera ||
+        "";
+      const mobileRegex =
+        /android|blackberry|iphone|ipad|ipod|opera mini|iemobile|wpdesktop/i;
+      setDeviceType(mobileRegex.test(userAgent) ? "mobile" : "desktop");
+    };
+    handleDetectingDeviceType();
 
     // Cleanup event listener on unmount
     return () => window.removeEventListener("resize", handleResize);
@@ -61,14 +66,16 @@ export default function Envelope({ children }: EnvelopeProps) {
   return (
     <div
       ref={wrapperRef}
-      className="relative overflow-y-hidden overflow-x-hidden h-lvh w-lvw"
+      className={`relative overflow-y-hidden overflow-x-hidden ${deviceType === "desktop" ? "h-dvh w-dvw" : "h-screen w-screen"}`}
     >
       <div
         className={`isolate absolute z-20 duration-1000 transition-transform group${isOpen ? " opening" : ""}`}
         ref={envelopeFrontRef}
         onClick={() => setIsOpen(true)}
       >
-        <div className="flex items-center transform-3d justify-center w-lvw h-lvh overflow-hidden relative">
+        <div
+          className={`flex items-center transform-3d justify-center overflow-hidden relative ${deviceType === "desktop" ? "h-dvh w-dvw" : "h-screen w-screen"}`}
+        >
           <div
             style={{
               width: `${boxSize}px`,
@@ -128,7 +135,7 @@ export default function Envelope({ children }: EnvelopeProps) {
       </main>
       <div
         ref={envelopeBackRef}
-        className={`absolute top-0 transition-transform duration-1000 group-[:not(.overflow-y-hidden)]/envelope:top-full bg-[#242919] bg-blend-multiply bg-[url('/wedding-invitation-build/smooth-stucco-wall.webp')] bg-size-[auto_800px] bg-repeat w-lvw h-lvh overflow-hidden z-0`}
+        className={`absolute top-0 transition-transform duration-1000 group-[:not(.overflow-y-hidden)]/envelope:top-full bg-[#242919] bg-blend-multiply bg-[url('/wedding-invitation-build/smooth-stucco-wall.webp')] bg-size-[auto_800px] bg-repeat ${deviceType === "desktop" ? "h-dvh w-dvw" : "h-screen w-screen"} overflow-hidden z-0`}
       />
     </div>
   );
